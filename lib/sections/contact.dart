@@ -5,6 +5,7 @@ import '../core/app_state.dart';
 import '../core/links.dart';
 import '../core/theme.dart';
 import '../widgets/common.dart';
+import '../widgets/cv_viewer.dart';
 
 class ContactSection extends StatelessWidget {
   const ContactSection({super.key, required this.onCopied});
@@ -107,7 +108,7 @@ class _CtaBanner extends StatelessWidget {
               children: [
                 PrimaryButton(label: context.pick('Email me', 'ابعتلي إيميل'), icon: Icons.mail_rounded, onTap: () => Links.open(Links.mail())),
                 GhostButton(label: 'WhatsApp', icon: Icons.chat_rounded, onTap: () => Links.open(Links.whatsapp(ar))),
-                GhostButton(label: context.pick('Download CV', 'تحميل الـ CV'), icon: Icons.download_rounded, onTap: () => Links.open(Links.cv)),
+                GhostButton(label: context.pick('View CV', 'شوف الـ CV'), icon: Icons.description_outlined, onTap: () => showCvViewer(context)),
               ],
             ),
           ],
@@ -399,7 +400,7 @@ class Footer extends StatelessWidget {
         ),
         const SizedBox(height: 6),
         Text(
-          '© ${DateTime.now().year} ${context.pick('Youssef Elsrogi', 'يوسف السروجي')} · ${context.pick('Crafted with Flutter', 'معمول بـ Flutter')} · Ctrl + K',
+          '© ${DateTime.now().year} ${context.pick('Youssef Elsrogi', 'يوسف السروجي')}',
           textAlign: m ? TextAlign.center : TextAlign.end,
           style: AppFonts.body(ar).copyWith(color: c.muted, fontSize: 12.5),
         ),

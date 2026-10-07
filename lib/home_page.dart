@@ -17,6 +17,7 @@ import 'sections/projects.dart';
 import 'sections/skills.dart';
 import 'widgets/command_palette.dart';
 import 'widgets/common.dart';
+import 'widgets/cv_viewer.dart';
 
 enum Section { home, about, skills, experience, projects, contact }
 
@@ -142,7 +143,8 @@ class _HomePageState extends State<HomePage> {
         PaletteCommand(Icons.arrow_forward_rounded, T('Go to ${sectionLabels[s]!.en}', 'روح لـ ${sectionLabels[s]!.ar}'), () => scrollTo(s)),
       PaletteCommand(Icons.contrast_rounded, const T('Toggle light / dark theme', 'تبديل الثيم فاتح / غامق'), app.toggleTheme),
       PaletteCommand(Icons.translate_rounded, const T('التبديل إلى العربية', 'Switch to English'), app.toggleLocale),
-      PaletteCommand(Icons.download_rounded, const T('Download CV', 'تحميل الـ CV'), () => Links.open(Links.cv)),
+      PaletteCommand(Icons.description_outlined, const T('View CV', 'شوف الـ CV'), () => showCvViewer(context)),
+      PaletteCommand(Icons.download_rounded, const T('Download CV', 'تنزيل الـ CV'), downloadCv),
       PaletteCommand(Icons.copy_rounded, const T('Copy email address', 'نسخ الإيميل'), () {
         Links.copy(Links.email);
         _toast(const T('Email copied ✓', 'الإيميل اتنسخ ✓'));

@@ -4,10 +4,10 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../core/app_state.dart';
-import '../core/links.dart';
 import '../core/theme.dart';
 import '../data/portfolio_data.dart';
 import '../widgets/common.dart';
+import '../widgets/cv_viewer.dart';
 import '../widgets/terminal.dart';
 
 class HeroSection extends StatelessWidget {
@@ -110,7 +110,7 @@ class _HeroText extends StatelessWidget {
             runSpacing: 12,
             children: [
               PrimaryButton(label: context.pick('View my work', 'شوف شغلي'), icon: Icons.arrow_outward_rounded, onTap: onProjects),
-              GhostButton(label: context.pick('Download CV', 'تحميل الـ CV'), icon: Icons.download_rounded, onTap: () => Links.open(Links.cv)),
+              GhostButton(label: context.pick('View CV', 'شوف الـ CV'), icon: Icons.description_outlined, onTap: () => showCvViewer(context)),
             ],
           ),
         ),
