@@ -549,6 +549,8 @@ const projects = [
     cat: ProjectCat.integration,
     status: T('Production', 'في الإنتاج'),
     icon: Icons.sync_alt_rounded,
+    link: 'https://zohocrm.appsbunches.com/',
+    image: 'assets/images/projects/zoho-crm.jpg',
     concept: T(
       'Laravel backend that connects Zid storefronts with Zoho CRM, syncing customers, orders, and products across multi-tenant stores in near real time via webhooks and scheduled jobs.',
       'Backend بـ Laravel بيربط متاجر Zid بـ Zoho CRM، وبيعمل sync للعملاء والطلبات والمنتجات عبر متاجر متعددة الـ tenants بشكل شبه لحظي عن طريق webhooks و scheduled jobs.',
