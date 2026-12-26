@@ -384,6 +384,8 @@ class Project {
     this.aggregation,
     this.subProjects,
     this.repo,
+    this.link,
+    this.image,
     this.featured = false,
   });
 
@@ -401,6 +403,12 @@ class Project {
   final List<String>? aggregation;
   final List<String>? subProjects;
   final String? repo;
+
+  /// Live product URL, opened from the project dialog.
+  final String? link;
+
+  /// Cover image (asset path) shown on the card and at the top of the dialog.
+  final String? image;
   final bool featured;
 }
 
@@ -416,6 +424,8 @@ const projects = [
     cat: ProjectCat.saas,
     status: T('Production', 'في الإنتاج'),
     icon: Icons.phone_iphone_rounded,
+    link: 'https://zid.appsbunches.com/',
+    image: 'assets/images/projects/builder.jpg',
     concept: T(
       'Multi-tenant Laravel backend that lets e-commerce merchants (synced from the Zid platform) generate, customize, and publish their own branded iOS/Android apps — managing splash screens, icons, popups, ads, and push campaigns from a central admin panel.',
       'Backend بـ Laravel متعدد الـ tenants بيخلّي تجار التجارة الإلكترونية (المتزامنين من منصة Zid) يولّدوا ويخصّصوا وينشروا تطبيقات iOS/Android بهويتهم — ويتحكموا في الـ splash والأيقونات والـ popups والإعلانات وحملات الـ push من admin panel مركزي.',
@@ -471,46 +481,6 @@ const projects = [
   ),
   Project(
     featured: true,
-    title: T('Zid ⇄ Zoho CRM Integration', 'تكامل Zid ⇄ Zoho CRM'),
-    short: T(
-      'Near-real-time sync of customers, orders & products between Zid stores and Zoho CRM.',
-      'Sync شبه لحظي للعملاء والطلبات والمنتجات بين متاجر Zid و Zoho CRM.',
-    ),
-    company: 'Apps Bunches',
-    cat: ProjectCat.integration,
-    status: T('Production', 'في الإنتاج'),
-    icon: Icons.sync_alt_rounded,
-    concept: T(
-      'Laravel backend that connects Zid storefronts with Zoho CRM, syncing customers, orders, and products across multi-tenant stores in near real time via webhooks and scheduled jobs.',
-      'Backend بـ Laravel بيربط متاجر Zid بـ Zoho CRM، وبيعمل sync للعملاء والطلبات والمنتجات عبر متاجر متعددة الـ tenants بشكل شبه لحظي عن طريق webhooks و scheduled jobs.',
-    ),
-    flow: ['Zid Event', 'Abstract Service', 'Action Class', 'CRM Functions', 'Zoho CRM'],
-    highlights: [
-      T(
-        'Webhook architecture with an abstract service layer that maps events at runtime to dedicated Action classes (e.g. order.create → Order/Create).',
-        'معمارية webhooks بطبقة service مجرّدة بتربط كل event وقت التشغيل بـ Action class مخصص (مثلاً order.create ← Order/Create).',
-      ),
-      T(
-        'Webhook-driven + scheduled sync keeps local store data aligned with Zoho CRM via CRM Functions (checkcontact, checkorder).',
-        'Sync بالـ webhooks + scheduled jobs بيخلّي داتا المتجر متطابقة مع Zoho CRM عن طريق CRM Functions (checkcontact و checkorder).',
-      ),
-      T(
-        'Full OAuth2 token lifecycle for both Zid and Zoho with automatic refresh.',
-        'دورة حياة OAuth2 tokens كاملة لـ Zid و Zoho مع refresh تلقائي.',
-      ),
-      T(
-        'Per-store credential isolation (ZohoAccount, StoreZohoConfiguration) — one tenant can never touch another’s CRM.',
-        'عزل الـ credentials لكل متجر (ZohoAccount و StoreZohoConfiguration) — مستحيل tenant يلمس CRM بتاع tenant تاني.',
-      ),
-      T(
-        'Admin dashboard with Blade + Yajra DataTables; transactional email through SendGrid.',
-        'Admin dashboard بـ Blade + Yajra DataTables؛ وإيميلات transactional بـ SendGrid.',
-      ),
-    ],
-    tech: ['Laravel 10', 'Blade', 'Yajra DataTables', 'Passport', 'Spatie Permission', 'Telescope', 'MySQL', 'SendGrid', 'AWS S3', 'Zoho CRM', 'Zid'],
-  ),
-  Project(
-    featured: true,
     title: T('Wezaan — Performance & Excellence Measurement', 'Wezaan — منصة قياس الأداء والتميّز المؤسسي'),
     short: T(
       'GovTech compliance platform aligned with Saudi DGA standards — scoring, reviews, and reports.',
@@ -520,6 +490,8 @@ const projects = [
     cat: ProjectCat.saas,
     status: T('Production', 'في الإنتاج'),
     icon: Icons.account_balance_rounded,
+    link: 'https://wezaan.com',
+    image: 'assets/images/projects/wezaan.jpg',
     concept: T(
       'Multi-tenant backend API for managing institutional performance-measurement cycles — departments are scored against perspectives, axes, and criteria, with evidence submission, multi-stage review workflows, and automated report generation. Aligned with Saudi Digital Government Authority (DGA) standards.',
       'Backend API متعدد الـ tenants لإدارة دورات قياس الأداء المؤسسي — الإدارات بتتقيّم على منظورات ومحاور ومعايير، مع رفع الأدلة، و workflows مراجعة متعددة المراحل، وتوليد تقارير آلي. متوافق مع معايير هيئة الحكومة الرقمية السعودية (DGA).',
@@ -565,6 +537,84 @@ const projects = [
       'Spatie Activity Log',
       'Telescope',
     ],
+  ),
+  Project(
+    featured: true,
+    title: T('Zid ⇄ Zoho CRM Integration', 'تكامل Zid ⇄ Zoho CRM'),
+    short: T(
+      'Near-real-time sync of customers, orders & products between Zid stores and Zoho CRM.',
+      'Sync شبه لحظي للعملاء والطلبات والمنتجات بين متاجر Zid و Zoho CRM.',
+    ),
+    company: 'Apps Bunches',
+    cat: ProjectCat.integration,
+    status: T('Production', 'في الإنتاج'),
+    icon: Icons.sync_alt_rounded,
+    concept: T(
+      'Laravel backend that connects Zid storefronts with Zoho CRM, syncing customers, orders, and products across multi-tenant stores in near real time via webhooks and scheduled jobs.',
+      'Backend بـ Laravel بيربط متاجر Zid بـ Zoho CRM، وبيعمل sync للعملاء والطلبات والمنتجات عبر متاجر متعددة الـ tenants بشكل شبه لحظي عن طريق webhooks و scheduled jobs.',
+    ),
+    flow: ['Zid Event', 'Abstract Service', 'Action Class', 'CRM Functions', 'Zoho CRM'],
+    highlights: [
+      T(
+        'Webhook architecture with an abstract service layer that maps events at runtime to dedicated Action classes (e.g. order.create → Order/Create).',
+        'معمارية webhooks بطبقة service مجرّدة بتربط كل event وقت التشغيل بـ Action class مخصص (مثلاً order.create ← Order/Create).',
+      ),
+      T(
+        'Webhook-driven + scheduled sync keeps local store data aligned with Zoho CRM via CRM Functions (checkcontact, checkorder).',
+        'Sync بالـ webhooks + scheduled jobs بيخلّي داتا المتجر متطابقة مع Zoho CRM عن طريق CRM Functions (checkcontact و checkorder).',
+      ),
+      T(
+        'Full OAuth2 token lifecycle for both Zid and Zoho with automatic refresh.',
+        'دورة حياة OAuth2 tokens كاملة لـ Zid و Zoho مع refresh تلقائي.',
+      ),
+      T(
+        'Per-store credential isolation (ZohoAccount, StoreZohoConfiguration) — one tenant can never touch another’s CRM.',
+        'عزل الـ credentials لكل متجر (ZohoAccount و StoreZohoConfiguration) — مستحيل tenant يلمس CRM بتاع tenant تاني.',
+      ),
+      T(
+        'Admin dashboard with Blade + Yajra DataTables; transactional email through SendGrid.',
+        'Admin dashboard بـ Blade + Yajra DataTables؛ وإيميلات transactional بـ SendGrid.',
+      ),
+    ],
+    tech: ['Laravel 10', 'Blade', 'Yajra DataTables', 'Passport', 'Spatie Permission', 'Telescope', 'MySQL', 'SendGrid', 'AWS S3', 'Zoho CRM', 'Zid'],
+  ),
+  Project(
+    featured: true,
+    title: T('Zoho Books Integration — E-commerce & POS Accounting Sync', 'تكامل Zoho Books — مزامنة المحاسبة للتجارة الإلكترونية ونقاط البيع'),
+    short: T(
+      'Sales from Zid, Salla and Foodics POS flow into Zoho Books automatically — no manual entry.',
+      'المبيعات من Zid وسلة و Foodics POS بتدخل Zoho Books أوتوماتيك — من غير إدخال يدوي.',
+    ),
+    company: 'Apps Bunches',
+    cat: ProjectCat.integration,
+    status: T('Production', 'في الإنتاج'),
+    icon: Icons.receipt_long_rounded,
+    link: 'https://zohobooks.appsbunches.com',
+    image: 'assets/images/projects/zoho-books.jpg',
+    concept: T(
+      'Laravel integration that syncs sales data from Zid, Salla and Foodics POS into Zoho Books — orders, refunds, credit notes, inventory adjustments and VAT — processed automatically through webhooks and queues on a platform-agnostic adapter layer.',
+      'Integration بـ Laravel بيعمل sync لداتا المبيعات من Zid وسلة و Foodics POS لـ Zoho Books — الطلبات والمرتجعات والـ credit notes وتسويات المخزون والضريبة — وكله بيتعالج أوتوماتيك عن طريق webhooks و queues على طبقة adapters مش مربوطة بمنصة معيّنة.',
+    ),
+    flow: ['Zid · Salla · Foodics', 'Webhooks', 'Adapter Layer', 'Queues', 'Zoho Books'],
+    highlights: [
+      T(
+        'Sync engines that push Zid, Salla and Foodics POS orders into Zoho Books as sales orders and invoices.',
+        'Sync engines بتبعت طلبات Zid وسلة و Foodics POS لـ Zoho Books كـ sales orders وفواتير.',
+      ),
+      T(
+        'Refunds issued as credit notes, plus bills, inventory adjustments and VAT kept in step with the store.',
+        'المرتجعات بتتسجّل كـ credit notes، والـ bills وتسويات المخزون والضريبة بتفضل متطابقة مع المتجر.',
+      ),
+      T(
+        'Platform-agnostic adapter layer — every sales channel plugs into the same sync pipeline.',
+        'طبقة adapters مش مربوطة بمنصة معيّنة — أي قناة بيع بتتوصّل على نفس الـ sync pipeline.',
+      ),
+      T(
+        'Webhook-driven, queued processing with OAuth for the Zoho Books API — every paid order lands in the books automatically.',
+        'معالجة بالـ webhooks والـ queues مع OAuth لـ Zoho Books API — أي طلب مدفوع بيوصل للحسابات أوتوماتيك.',
+      ),
+    ],
+    tech: ['Laravel', 'Webhooks', 'Queues', 'OAuth2', 'Zoho Books API', 'Zid', 'Salla', 'Foodics'],
   ),
   Project(
     title: T('XO — Multi-vendor Booking SaaS', 'XO — منصة SaaS حجوزات متعددة البائعين'),

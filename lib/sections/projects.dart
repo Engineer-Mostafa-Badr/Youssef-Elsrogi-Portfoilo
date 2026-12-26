@@ -9,6 +9,9 @@ import '../core/theme.dart';
 import '../data/portfolio_data.dart';
 import '../widgets/common.dart';
 
+/// Width / height of project cover images (1200×627, the LinkedIn link-preview size).
+const projectCoverRatio = 1200 / 627;
+
 class ProjectsSection extends StatelessWidget {
   const ProjectsSection({super.key});
 
@@ -249,9 +252,11 @@ class _ProjectCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Cover: a tiny architecture preview instead of screenshots.
-          Container(
-            height: 150,
+          // Cover: the project's image when it has one, otherwise a tiny
+          // architecture preview. Same aspect ratio either way so cards line up.
+          AspectRatio(
+            aspectRatio: projectCoverRatio,
+            child: Container(
             decoration: BoxDecoration(
               borderRadius: const BorderRadius.vertical(top: Radius.circular(17)),
               gradient: LinearGradient(
@@ -261,7 +266,23 @@ class _ProjectCard extends StatelessWidget {
               ),
               border: Border(bottom: BorderSide(color: c.border)),
             ),
-            child: Stack(
+            child: p.image != null
+                ? Stack(
+                    children: [
+                      Positioned.fill(
+                        child: ClipRRect(
+                          borderRadius: const BorderRadius.vertical(top: Radius.circular(17)),
+                          child: Image.asset(p.image!, fit: BoxFit.cover, filterQuality: FilterQuality.medium),
+                        ),
+                      ),
+                      PositionedDirectional(
+                        top: 14,
+                        end: 14,
+                        child: _StatusPill(label: context.tr(p.status), live: live),
+                      ),
+                    ],
+                  )
+                : Stack(
               children: [
                 Positioned.fill(
                   child: ClipRRect(
@@ -288,6 +309,7 @@ class _ProjectCard extends StatelessWidget {
                   ),
                 ),
               ],
+            ),
             ),
           ),
           Padding(
@@ -331,6 +353,7 @@ class _ProjectCard extends StatelessWidget {
                     const SizedBox(width: 6),
                     Icon(Icons.arrow_forward_rounded, size: 16, color: c.accent),
                     const Spacer(),
+                    if (p.link != null) Icon(Icons.public_rounded, size: 16, color: c.muted),
                     if (p.repo != null) FaIcon(FontAwesomeIcons.github, size: 16, color: c.muted),
                   ],
                 ),
@@ -527,6 +550,16 @@ class _ProjectDialog extends StatelessWidget {
                       ),
                     ],
                   ),
+                  if (p.image != null) ...[
+                    const SizedBox(height: 24),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(14),
+                      child: AspectRatio(
+                        aspectRatio: projectCoverRatio,
+                        child: Image.asset(p.image!, fit: BoxFit.cover, filterQuality: FilterQuality.medium),
+                      ),
+                    ),
+                  ],
                   const SizedBox(height: 24),
                   Text(context.tr(p.concept), style: AppFonts.body(ar).copyWith(color: c.text.withValues(alpha: 0.88), fontSize: 15.5, height: 1.75)),
                   label('Architecture flow', 'مسار المعمارية'),
@@ -560,9 +593,22 @@ class _ProjectDialog extends StatelessWidget {
                     ),
                   label('Tech stack', 'التقنيات'),
                   Wrap(spacing: 8, runSpacing: 8, children: [for (final t in p.tech) TagChip(t)]),
-                  if (p.repo != null) ...[
+                  if (p.link != null || p.repo != null) ...[
                     const SizedBox(height: 28),
-                    PrimaryButton(label: context.pick('View Repo', 'افتح الـ Repo'), icon: Icons.code_rounded, onTap: () => Links.open(p.repo!)),
+                    Wrap(
+                      spacing: 12,
+                      runSpacing: 12,
+                      children: [
+                        if (p.link != null)
+                          PrimaryButton(
+                            label: context.pick('Visit live site', 'افتح الموقع'),
+                            icon: Icons.open_in_new_rounded,
+                            onTap: () => Links.open(p.link!),
+                          ),
+                        if (p.repo != null)
+                          PrimaryButton(label: context.pick('View Repo', 'افتح الـ Repo'), icon: Icons.code_rounded, onTap: () => Links.open(p.repo!)),
+                      ],
+                    ),
                   ],
                 ],
               ),
